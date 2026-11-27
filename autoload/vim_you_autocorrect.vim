@@ -287,7 +287,10 @@ function! vim_you_autocorrect#enable_autocorrect() abort
   augroup vim_you_autocorrect
     autocmd InsertEnter <buffer> call <SID>reset_start_pos()
     autocmd CursorMovedI <buffer> call <SID>autocorrect()
-    autocmd InsertLeavePre <buffer> call <SID>autocorrect(1)
+    " Set g:vim_you_autocorrect_skip_on_esc = 1 to not autocorrect on <Esc>
+    if !get(g:, 'vim_you_autocorrect_skip_on_esc', 0)
+      autocmd InsertLeavePre <buffer> call <SID>autocorrect(1)
+    endif
     if !has('timers')
       autocmd CursorHold <buffer> call <SID>clear_highlight()
       autocmd CursorHoldI <buffer> call <SID>clear_highlight()
