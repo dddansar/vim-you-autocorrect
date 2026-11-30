@@ -134,7 +134,8 @@ function! s:sentence_tail(text) abort
   if a:text =~# '[.!?][)\]"'']*\s*$'
     return '. '
   endif
-  return substitute(matchstr(a:text, '[^[:alnum:]]*$'), '[^\x00-\x7f]', '', 'g')
+  " return substitute(matchstr(a:text, '[^[:alnum:]]*$'), '[^\x00-\x7f]', '', 'g')
+  return substitute(matchstr(a:text, '[^[:alnum:]]*$'), '^.*[^\x00-\x7f]', '', '')
 endfunction
 
 
